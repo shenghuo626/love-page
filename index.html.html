@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>专属表白网页</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            overflow: hidden;
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+            background: linear-gradient(135deg, #ff758c, #ff7eb3, #fad0c4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+        }
+
+        .page {
+            width: 92%;
+            max-width: 420px;
+            min-height: 560px;
+            padding: 28px 22px;
+            border-radius: 28px;
+            background: rgba(255, 255, 255, 0.22);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            box-shadow: 0 20px 60px rgba(255, 58, 120, 0.45);
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+        }
+
+        .top-text {
+            font-size: 15px;
+            opacity: 0.95;
+            margin-bottom: 14px;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin: 10px 0;
+            line-height: 1.3;
+            text-shadow: 0 3px 12px rgba(255, 0, 100, 0.55);
+        }
+
+        .big-heart {
+            font-size: 76px;
+            margin: 18px 0;
+            animation: heartbeat 1s infinite;
+            filter: drop-shadow(0 0 16px rgba(255, 255, 255, 0.8));
+        }
+
+        @keyframes heartbeat {
+            0% {
+                transform: scale(1);
+            }
+            25% {
+                transform: scale(1.18);
+            }
+            50% {
+                transform: scale(1);
+            }
+            75% {
+                transform: scale(1.18);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .love-text {
+            font-size: 18px;
+            line-height: 1.9;
+            margin: 18px 0 25px;
+            text-shadow: 0 2px 8px rgba(255, 0, 100, 0.35);
+        }
+
+        .buttons {
+            position: relative;
+            height: 120px;
+            margin-top: 10px;
+        }
+
+        button {
+            border: none;
+            outline: none;
+            border-radius: 999px;
+            padding: 13px 26px;
+            font-size: 17px;
+            cursor: pointer;
+            color: white;
+            transition: 0.25s;
+            box-shadow: 0 8px 22px rgba(255, 0, 100, 0.35);
+        }
+
+        #yesBtn {
+            background: linear-gradient(135deg, #ff3d7f, #ff7eb3);
+            position: absolute;
+            left: 28px;
+            top: 30px;
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.08);
+        }
+
+        #noBtn {
+            background: linear-gradient(135deg, #999, #666);
+            position: absolute;
+            right: 28px;
+            top: 30px;
+        }
+
+        .tips {
+            font-size: 13px;
+            opacity: 0.85;
+            margin-top: 12px;
+        }
+
+        .float-heart {
+            position: fixed;
+            bottom: -40px;
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 22px;
+            animation: floatUp linear forwards;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(1) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-115vh) scale(1.8) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .success {
+            display: none;
+            width: 92%;
+            max-width: 420px;
+            min-height: 560px;
+            padding: 35px 24px;
+            border-radius: 28px;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            box-shadow: 0 20px 60px rgba(255, 58, 120, 0.45);
+            text-align: center;
+            position: relative;
+            z-index: 20;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+        }
+
+        .success h2 {
+            font-size: 32px;
+            margin-top: 20px;
+            text-shadow: 0 3px 12px rgba(255, 0, 100, 0.55);
+        }
+
+        .success .emoji {
+            font-size: 88px;
+            animation: heartbeat 1s infinite;
+            margin: 25px 0;
+        }
+
+        .success p {
+            font-size: 19px;
+            line-height: 1.9;
+        }
+
+        .again-btn {
+            margin-top: 22px;
+            background: linear-gradient(135deg, #ff3d7f, #ff7eb3);
+        }
+
+        @media screen and (max-width: 380px) {
+            .page,
+            .success {
+                min-height: 520px;
+                padding: 24px 18px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            .love-text {
+                font-size: 16px;
+            }
+
+            button {
+                font-size: 15px;
+                padding: 12px 20px;
+            }
+
+            #yesBtn {
+                left: 18px;
+            }
+
+            #noBtn {
+                right: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page" id="mainPage">
+        <div class="top-text" id="topText"></div>
+
+        <h1 id="titleText"></h1>
+
+        <div class="big-heart">❤️</div>
+
+        <div class="love-text" id="loveText"></div>
+
+        <div class="buttons" id="buttonArea">
+            <button id="yesBtn" onclick="sayYes()">愿意 ❤️</button>
+            <button id="noBtn">不愿意</button>
+        </div>
+
+        <div class="tips">提示：不愿意按钮可能点不到哦～</div>
+    </div>
+
+    <div class="success" id="successPage">
+        <div class="emoji">💘</div>
+        <h2 id="successTitle"></h2>
+        <p id="successText"></p>
+        <button class="again-btn" onclick="location.reload()">再看一遍</button>
+    </div>
+
+    <script>
+        /*
+            ============================
+            这里修改双方名字和表白内容
+            ============================
+        */
+
+        const boyName = "章永权";
+        const girlName = "章宝英";
+
+        const customLoveText = `
+            遇见你的那一天开始，<br>
+            我的世界就多了一份温柔。<br>
+            我想把所有开心的事都分享给你，<br>
+            也想陪你度过每一个普通又特别的日子。<br>
+            所以，${girlName}，你愿意和${boyName}在一起吗？
+        `;
+
+        /*
+            ============================
+            下面一般不用改
+            ============================
+        */
+
+        document.getElementById("topText").innerHTML = `${boyName} 想对 ${girlName} 说`;
+        document.getElementById("titleText").innerHTML = `${girlName}，我喜欢你`;
+        document.getElementById("loveText").innerHTML = customLoveText;
+
+        const noBtn = document.getElementById("noBtn");
+        const buttonArea = document.getElementById("buttonArea");
+
+        function moveNoButton() {
+            const areaWidth = buttonArea.clientWidth;
+            const areaHeight = buttonArea.clientHeight;
+
+            const btnWidth = noBtn.offsetWidth;
+            const btnHeight = noBtn.offsetHeight;
+
+            const maxLeft = areaWidth - btnWidth;
+            const maxTop = areaHeight - btnHeight;
+
+            const randomLeft = Math.random() * maxLeft;
+            const randomTop = Math.random() * maxTop;
+
+            noBtn.style.left = randomLeft + "px";
+            noBtn.style.top = randomTop + "px";
+            noBtn.style.right = "auto";
+        }
+
+        noBtn.addEventListener("mouseenter", moveNoButton);
+        noBtn.addEventListener("click", moveNoButton);
+        noBtn.addEventListener("touchstart", function(e) {
+            e.preventDefault();
+            moveNoButton();
+        });
+
+        function sayYes() {
+            document.getElementById("mainPage").style.display = "none";
+            document.getElementById("successPage").style.display = "block";
+
+            document.getElementById("successTitle").innerHTML = "表白成功！";
+            document.getElementById("successText").innerHTML = `
+                从现在开始，<br>
+                ${boyName} 和 ${girlName} 就是甜甜的一对啦！<br>
+                愿你们每天开心，越来越幸福。💕
+            `;
+
+            for (let i = 0; i < 25; i++) {
+                setTimeout(createHeart, i * 80);
+            }
+        }
+
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.className = "float-heart";
+
+            const hearts = ["❤", "💕", "💖", "💗", "💘"];
+            heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = Math.random() * 22 + 18 + "px";
+            heart.style.animationDuration = Math.random() * 3 + 4 + "s";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 8000);
+        }
+
+        setInterval(createHeart, 450);
+    </script>
+
+</body>
+</html>
